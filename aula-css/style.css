@@ -1,0 +1,498 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+/* ===== Paleta (Opção A) =====
+   Azul-marinho  #1B3A5C
+   Coral         #FF6B4A
+   Areia         #FAF6F0
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-color: #FF6B4A #1B3A5C;
+    scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #1B3A5C;
+}
+::-webkit-scrollbar-thumb {
+    background: #FF6B4A;
+    border-radius: 999px;
+}
+
+::selection {
+    background: #FF6B4A;
+    color: #1B3A5C;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: #FAF6F0;
+    background-color: #1B3A5C;
+    /* Troque a URL abaixo para mudar a paisagem de fundo */
+    background-image:
+        linear-gradient(180deg, rgba(27, 58, 92, 0.35) 0%, rgba(27, 58, 92, 0.75) 45%, rgba(27, 58, 92, 0.95) 100%),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* ===== Cabeçalho fixo com vidro fosco ===== */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 16px 5%;
+    background-color: rgba(27, 58, 92, 0.55);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(250, 246, 240, 0.15);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+h1 {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+    font-weight: 700;
+    color: #FAF6F0;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+nav ul {
+    display: flex;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav li {
+    cursor: pointer;
+    font-weight: 600;
+    padding-bottom: 6px;
+    background: linear-gradient(#FF6B4A, #FF6B4A) left bottom / 0 2px no-repeat;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+    transition: background-size 0.3s ease;
+}
+
+nav li:hover {
+    background-size: 100% 2px;
+}
+
+/* ===== Chamada principal ===== */
+main > h2 {
+    margin: 70px 5% 12px;
+    max-width: 14ch;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 1.5rem + 4.5vw, 4rem);
+    line-height: 1.05;
+    font-weight: 700;
+    color: #FAF6F0;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+    animation: entrar 0.9s ease both;
+}
+
+main > p {
+    margin: 0 5% 56px;
+    max-width: 48ch;
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+    line-height: 1.5;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+    animation: entrar 0.9s ease 0.15s both;
+}
+
+/* ===== Grade de cards ===== */
+#cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 28px;
+    padding: 0 5% 70px;
+}
+
+/* ===== Card: foto inteira com o preço embutido ===== */
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 380px;
+    padding: 24px;
+    overflow: hidden;
+    border-radius: 20px;
+    background-color: #1B3A5C;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    transition: filter 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 0 0 2px #FF6B4A, 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+.card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    transition: transform 0.6s ease;
+}
+
+.card:hover img {
+    transform: scale(1.07);
+}
+
+/* Degradê para o texto ficar legível sobre a foto */
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        to top,
+        rgba(14, 30, 50, 0.92) 0%,
+        rgba(14, 30, 50, 0.55) 40%,
+        rgba(14, 30, 50, 0) 75%
+    );
+}
+
+.card h3,
+.card p,
+.card button {
+    position: relative;
+    z-index: 2;
+}
+
+.card h3 {
+    margin: 0 0 6px;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    line-height: 1.15;
+    color: #FAF6F0;
+}
+
+.card p {
+    margin: 0 0 18px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #FAF6F0;
+}
+
+/* Preço como etiqueta sobre a foto */
+.card span {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 2;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background-color: #FAF6F0;
+    color: #1B3A5C;
+    font-weight: 700;
+    font-size: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Selos nos cards (só CSS) ===== */
+.card:nth-child(1)::before,
+.card:nth-child(6)::before {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 2;
+    padding: 7px 14px;
+    border: 2px solid #FF6B4A;
+    border-radius: 999px;
+    background-color: #1B3A5C;
+    color: #FAF6F0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.card:nth-child(1)::before {
+    content: "Destaque";
+}
+
+.card:nth-child(6)::before {
+    content: "Menor preço";
+}
+
+/* ===== Escurece os outros cards quando um está em foco ===== */
+#cards:has(.card:hover) .card:not(:hover) {
+    filter: brightness(0.55) saturate(0.8);
+}
+
+/* ===== Botões com brilho ===== */
+button {
+    position: relative;
+    overflow: hidden;
+    align-self: flex-start;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 999px;
+    background-color: #FF6B4A;
+    color: #1B3A5C;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+}
+
+button:hover::after {
+    left: 140%;
+    transition: left 0.7s ease;
+}
+
+button:hover {
+    background-color: #FFD2C7;
+}
+
+button:focus-visible,
+nav li:focus-visible {
+    outline: 3px solid #FAF6F0;
+    outline-offset: 3px;
+}
+
+/* ===== Rodapé criado só com CSS ===== */
+body::after {
+    content: "© 2026 Explore Viagens. Todos os direitos reservados.";
+    display: block;
+    padding: 28px 5%;
+    background-color: rgba(14, 30, 50, 0.9);
+    text-align: center;
+    font-size: 14px;
+}
+
+/* ===== Entrada do título e animação dos cards ===== */
+@keyframes entrar {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes subir {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Navegadores recentes: cards aparecem conforme você rola a página */
+@supports (animation-timeline: view()) {
+    .card {
+        animation: subir linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+    }
+}
+
+/* Demais navegadores: cards entram em sequência ao carregar */
+@supports not (animation-timeline: view()) {
+    .card {
+        animation: subir 0.7s ease both;
+    }
+    .card:nth-child(1) { animation-delay: 0.05s; }
+    .card:nth-child(2) { animation-delay: 0.13s; }
+    .card:nth-child(3) { animation-delay: 0.21s; }
+    .card:nth-child(4) { animation-delay: 0.29s; }
+    .card:nth-child(5) { animation-delay: 0.37s; }
+    .card:nth-child(6) { animation-delay: 0.45s; }
+    .card:nth-child(7) { animation-delay: 0.53s; }
+    .card:nth-child(8) { animation-delay: 0.61s; }
+}
+
+/* ===== Telas médias: card de Paris em destaque ===== */
+@media (min-width: 700px) {
+    .card:first-child {
+        grid-column: span 2;
+        min-height: 440px;
+    }
+
+    .card:first-child h3 {
+        font-size: 34px;
+    }
+
+    .card:first-child p {
+        font-size: 17px;
+    }
+}
+
+/* ===== Telas grandes: 3 colunas certinhas ===== */
+@media (min-width: 1000px) {
+    #cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ===== Celular ===== */
+@media (max-width: 600px) {
+    nav ul {
+        gap: 16px;
+        font-size: 14px;
+    }
+
+    main > h2 {
+        margin-top: 48px;
+    }
+
+    .card {
+        min-height: 340px;
+    }
+}
+
+/* ===== Modo escuro do aparelho: fundo e fotos mais sóbrios ===== */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-image:
+            linear-gradient(180deg, rgba(10, 22, 38, 0.55) 0%, rgba(10, 22, 38, 0.85) 45%, rgba(10, 22, 38, 0.97) 100%),
+            url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920');
+    }
+
+    header {
+        background-color: rgba(10, 22, 38, 0.65);
+    }
+
+    .card img {
+        filter: brightness(0.88);
+    }
+}
+
+/* ===== Quem prefere menos movimento ===== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .card,
+    main > h2,
+    main > p {
+        animation: none !important;
+    }
+
+    .card img,
+    .card,
+    button {
+        transition: none;
+    }
+
+    .card:hover img {
+        transform: none;
+    }
+
+    button:hover::after {
+        transition: none;
+    }
+}
+
+/* ===== Versão para impressão ===== */
+@media print {
+    body {
+        background: #fff;
+        color: #1B3A5C;
+    }
+
+    header {
+        position: static;
+        background: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border-bottom: 2px solid #1B3A5C;
+    }
+
+    h1,
+    main > h2,
+    main > p,
+    nav li {
+        color: #1B3A5C;
+        text-shadow: none;
+    }
+
+    #cards {
+        display: block;
+        padding: 0;
+    }
+
+    .card {
+        display: block;
+        min-height: 0;
+        margin-bottom: 16px;
+        padding: 0;
+        break-inside: avoid;
+        background: none;
+        box-shadow: none;
+        border: 1px solid #1B3A5C;
+        animation: none;
+    }
+
+    .card::before,
+    .card::after,
+    button {
+        display: none;
+    }
+
+    .card img {
+        position: static;
+        height: 160px;
+    }
+
+    .card h3,
+    .card p {
+        margin: 8px 12px;
+        color: #1B3A5C;
+    }
+
+    .card span {
+        position: static;
+        display: inline-block;
+        margin: 0 12px 12px;
+        padding: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    body::after {
+        background: none;
+        color: #1B3A5C;
+    }
+}

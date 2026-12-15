@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Good Food, Good Mood</title>
+<meta name="claude:search" content="Site de hamburgueria com cardápio, combos, carrinho, taxa de entrega ou retirada na loja e endereços. Visual escuro com laranja, em estilo de app de delivery.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/detail.css">
+</head>
+<body>
+<div class="app-shell">
+
+<header><h3>🍔 Good Food</h3><nav><a href="#combos">Combos</a><a href="#cardapio">Cardápio</a><a href="#empresa">A empresa</a></nav><a class="or" href="#pedido">Carrinho (<span id="qtd">0</span>)</a></header>
+<main id="home-screen">
+<p id="status" role="status"></p>
+<section class="hero"><div><h1>Good Food<br>Good <span>Mood!</span></h1><p>Hambúrguer feito na hora. Peça para entrega ou retire direto na loja sem pagar taxa.</p><br><a class="or" href="#cardapio">Ver cardápio</a></div><img src="img/hero.jpg" alt="Hambúrguer artesanal"></section>
+<section id="combos"><h2>Combos</h2><div class="grid" id="gc"></div></section>
+<section id="cardapio"><h2>Cardápio</h2><div id="filtros"></div><div class="grid" id="gm"></div></section>
+<section id="pedido"><h2>Seu pedido</h2><div id="lista"></div>
+<div class="campos"><input id="nome" placeholder="Seu nome" aria-label="Seu nome">
+<select id="modo" aria-label="Como receber"></select>
+<input id="end" placeholder="Endereço de entrega" aria-label="Endereço de entrega">
+<select id="pag" aria-label="Pagamento"><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select></div>
+<div class="row"><span>Subtotal</span><span id="sub"></span></div><div class="row"><span>Taxa de entrega</span><span id="taxa"></span></div><div class="row"><h3>Total</h3><span class="p" id="tot"></span></div><br>
+<button class="or" id="fim">Enviar pedido no WhatsApp</button><p id="msg" role="status"></p></section>
+<section id="empresa"><h2>A empresa</h2><p>A Good Food é uma hamburgueria de bairro: pão macio, carne grelhada na hora e molho da casa.</p><br>
+<div class="grid"><div class="item"><h3>Loja Centro</h3><p>Rua Exemplo, 123, Centro<br>São Paulo, SP<br>Todos os dias, 11h às 23h</p></div><div class="item"><h3>Loja Jardins</h3><p>Alameda Modelo, 456, Jardins<br>São Paulo, SP<br>Terça a domingo, 18h às 0h</p></div><div class="item"><h3>Contato</h3><p>WhatsApp (11) 90000-0000<br>contato@exemplo.com<br>@goodfood.exemplo</p></div></div></section>
+</main>
+<section id="detail-screen" hidden>
+<button id="back">Voltar</button>
+<img id="detail-img" src="img/hero.jpg" alt="">
+<span class="badge" id="detail-spicy">Picante</span>
+<h2 id="detail-name"></h2><p id="detail-desc"></p>
+<div class="campos">
+<select id="size" aria-label="Tamanho"></select>
+<label id="cheese-label"><input type="checkbox" id="cheese"> Queijo extra (+R$ 4)</label>
+<label id="bacon-label"><input type="checkbox" id="bacon"> Bacon (+R$ 5)</label>
+<input id="obs" placeholder="Observação (ex.: sem cebola)" aria-label="Observação">
+</div>
+<div class="row"><span class="p" id="detail-price"></span><button class="or" id="add">Adicionar ao carrinho</button></div>
+</section>
+<footer>Good Food, Good Mood. Dados de exemplo.</footer>
+</div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

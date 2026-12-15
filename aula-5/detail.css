@@ -1,0 +1,5 @@
+#detail-screen{max-width:520px}
+#detail-img{aspect-ratio:1.2;object-fit:cover;margin-bottom:16px}
+#detail-desc{color:var(--mut)}
+.badge{color:var(--or);font-weight:600}
+@media (max-width:600px){#detail-screen .row button{flex:1}}

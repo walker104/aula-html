@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migles Fit | Refeições saudáveis e caseiras</title>
+<meta name="description" content="Marmitas saudáveis, pizzas funcionais e kits para a semana. Abriu. Aqueceu. Aproveitou.">
+<link rel="icon" href="img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style7.css">
+</head>
+<body>
+<div class="topbar">🛵 Entrega grátis até 2 km • Pedidos por agendamento • Pix e cartões</div>
+
+<header class="header">
+  <div class="container hrow">
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    <div class="socials">
+      <a href="https://instagram.com/miglesfit" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+      <a href="https://wa.me/5511947003392" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.8A9 9 0 1112 21a9 9 0 01-4.3-1.1L3 21z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2L9 8.5z"/></svg></a>
+    </div>
+    <a href="#inicio" class="brand"><img src="img/logo.png" alt="Migles Fit" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'Migles Fit'}))"></a>
+    <div class="tools">
+      <button class="loc" id="loc"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Será que entrega?</span></button>
+      <button class="ic" id="searchBtn" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <button class="ic" id="openCart" aria-label="Abrir sacola"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8a3 3 0 016 0"/></svg><em id="cartCount">0</em></button>
+    </div>
+  </div>
+  <nav class="nav" id="nav"><div class="container">
+    <div class="dd"><a href="#cardapio">Cardápio</a><div class="menu"><a href="#sec-caseirinhos">Caseirinhos</a><a href="#sec-fit">Fit</a><a href="#sec-low-carb">Low Carb</a><a href="#sec-especial">Especial</a></div></div>
+    <div class="dd"><a href="#combos">Combos e Kits</a><div class="menu"><a href="#combos">Kit Monte do Seu Jeito</a><a href="#combos">Combo de Pizzas</a></div></div>
+    <div class="dd"><a href="#sec-salgados">Salgados e Doces</a><div class="menu"><a href="#sec-salgados">Salgados</a><a href="#sec-doces">Doces</a></div></div>
+    <a class="plain" href="#sobre">Sobre nós</a><a class="plain" href="#contato">Contato</a>
+  </div></nav>
+  <div class="spanel" id="spanel"><div class="container">
+    <form class="search" id="searchForm" role="search"><input type="search" id="search" placeholder="Busque por um produto" aria-label="Buscar produto" autocomplete="off"><button type="submit" aria-label="Buscar">🔍</button></form>
+  </div></div>
+</header>
+
+<main>
+<section class="slider" id="inicio" aria-label="Destaques">
+  <div class="slides" id="slides">
+    <div class="slide s1"><div class="container"><div class="stxt"><span class="pill">Comida saudável e caseira</span><h1>Abriu.<br>Aqueceu.<br>Aproveitou.</h1><p>Refeições equilibradas, pizzas funcionais e kits prontos para esquentar.</p><a href="#cardapio" class="btn">Conheça nosso cardápio</a></div></div></div>
+    <div class="slide s2"><div class="container sgrid"><div class="stxt"><span class="pill">Frete justo</span><h1>Entrega grátis<br>até 2 km</h1><p>Digite seu CEP na sacola e veja o frete na hora.</p><button class="btn" data-ship>Calcular frete</button></div><img src="img/brasileirinho.jpg" alt="" class="simg" onerror="this.remove()"></div></div>
+    <div class="slide s3"><div class="container sgrid"><div class="stxt"><span class="pill">Praticidade</span><h1>Kits para<br>a semana</h1><p>Monte do Seu Jeito a partir de R$ 179,40.</p><a href="#combos" class="btn">Ver combos</a></div><img src="img/kit200.jpg" alt="" class="simg" onerror="this.remove()"></div></div>
+  </div>
+  <button class="sa pv" id="sPrev" aria-label="Anterior">‹</button><button class="sa nx" id="sNext" aria-label="Próximo">›</button>
+  <div class="dots" id="dots"></div>
+</section>
+
+<section class="trust" aria-label="Diferenciais"><div class="container">
+  <div><b>🌿</b><span>Ingredientes frescos</span></div>
+  <div><b>🛵</b><span>Entrega grátis até 2 km</span></div>
+  <div><b>📅</b><span>Pedidos por agendamento</span></div>
+  <div><b>💳</b><span>Pix e cartões</span></div>
+</div></section>
+
+<section class="section" id="categorias"><div class="container">
+  <div class="shead"><span class="eyebrow dk">Cardápio</span><h2>O que você quer comer hoje?</h2><p>Escolha uma categoria e monte sua semana.</p></div>
+  <div class="cats" id="cats"></div>
+</div></section>
+<section class="section soft" id="combos"><div class="container" id="comboBox"></div></section>
+
+<section class="section" id="cardapio"><div class="container">
+  <p class="sub" id="resultInfo" hidden></p>
+  <div id="menuSections"></div>
+</div></section>
+
+<section class="adv" id="vantagens"><div class="container">
+  <span class="eyebrow">Mais praticidade para você</span>
+  <h2>Vantagens de comprar na Migles Fit</h2>
+  <div class="adv-grid">
+    <article class="c1"><b>📅</b><h3>Pedido agendado</h3><p>Escolha o dia e receba suas refeições frescas.</p></article>
+    <article class="c2"><b>💳</b><h3>Pagamento fácil</h3><p>Pix, cartões e outras opções.</p></article>
+    <article class="c3"><b>🛵</b><h3>Entrega no seu ritmo</h3><p>Grátis até 2 km. Acima disso, frete pelo CEP.</p></article>
+    <article class="c4"><b>📦</b><h3>Kits para a semana</h3><p>Combos que deixam a rotina mais prática.</p></article>
+  </div>
+</div></section>
+
+<section class="section" id="sobre"><div class="container about">
+  <img class="circle" src="img/panela.jpg" alt="Prato da Migles Fit">
+  <div>
+    <span class="pill dark">Nossa história</span>
+    <h3 class="kick">Comida com verdade, propósito e cuidado</h3>
+    <h2>Na Migles Fit, cada refeição é preparada para facilitar o seu dia</h2>
+    <p>Não sacrifique sua saúde por falta de tempo: a Migles Fit cuida disso para você. Preparamos cada prato com ingredientes frescos e naturais, com tempero de comida caseira e opções para todas as rotinas.</p>
+    <a class="btn" href="#contato">Fale com a gente →</a>
+  </div>
+</div></section>
+
+<section class="why"><div class="container">
+  <span class="eyebrow dk">Pequenas escolhas, grandes diferenças</span><h2>3 motivos para comer melhor</h2>
+  <p>Uma alimentação equilibrada pode transformar a forma como você vive sua rotina.</p>
+  <div class="why-grid">
+    <article class="w1"><b>⚡</b><div><h3>Mais energia no dia</h3><p>Refeições equilibradas ajudam a manter uma rotina com mais disposição.</p></div></article>
+    <article class="w2"><b>⚖️</b><div><h3>Mais equilíbrio</h3><p>Comer bem ajuda a criar uma rotina alimentar mais consistente.</p></div></article>
+    <article class="w3"><b>❤️</b><div><h3>Mais bem-estar</h3><p>Cuidar da alimentação é uma forma simples de cuidar de você.</p></div></article>
+  </div>
+</div></section>
+
+<section class="news" id="contato"><div class="container">
+  <div><h3>Fale com a gente</h3><p>Receba novidades e promoções no WhatsApp.</p></div>
+  <form id="contactForm" novalidate>
+    <label><input id="fName" placeholder="Digite seu nome"><small></small></label>
+    <label><input id="fPhone" type="tel" placeholder="Seu WhatsApp (DDD + número)"><small></small></label>
+    <label class="hid"><textarea id="fMsg" aria-label="Mensagem">Quero receber novidades e promoções da Migles Fit.</textarea><small></small></label>
+    <button class="btn" type="submit">Cadastrar</button>
+  </form>
+</div></section>
+</main>
+
+<footer class="footer"><div class="container fgrid">
+  <div><img src="img/logo.png" alt="" class="flogo" onerror="this.remove()"><p>Refeições saudáveis e caseiras.</p></div>
+  <div><h4>Formas de pagamento</h4><div class="pay"><span>Pix</span><span>Visa</span><span>Mastercard</span><span>Elo</span><span>Amex</span></div></div>
+  <div><h4>Institucional</h4><a href="#sobre">Sobre nós</a><a href="#cardapio">Cardápio</a><a href="#combos">Combos e Kits</a><a href="#contato">Contato</a></div>
+  <div><h4>Contato</h4><p>📱 (11) 94700-3392<br>📍 Rua Valter Ribeiro Marrany, 49<br>Vila Santa Maria, São Paulo/SP<br>🕒 Atendimento a partir das 10h</p>
+    <p class="soc"><a href="https://instagram.com/miglesfit" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/5511947003392" target="_blank" rel="noopener">WhatsApp</a></p></div>
+</div>
+<p class="copy">Migles Fit – <span id="year"></span>. Todos os direitos reservados. CNPJ: 25.381.208/0001-29</p></footer>
+
+<a class="wa" href="https://wa.me/5511947003392" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<div class="overlay" id="overlay"></div>
+<aside class="cart" id="cart" aria-label="Sacola">
+  <div class="cart-top"><h3>Sua sacola</h3><button id="closeCart" aria-label="Fechar">✕</button></div>
+  <ul id="cartItems"></ul>
+  <div class="cart-foot">
+    <div class="ship">
+      <label>CEP para entrega</label>
+      <div class="row"><input id="cep" inputmode="numeric" placeholder="00000-000" maxlength="9"><button id="calcShip" type="button">Calcular</button></div>
+      <input id="num" placeholder="Número e complemento">
+      <small id="shipMsg">Grátis até 2 km.</small>
+    </div>
+    <select id="pay" aria-label="Forma de pagamento"><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option></select>
+    <div class="line"><span>Subtotal</span><span id="sub">R$ 0,00</span></div>
+    <div class="line"><span>Frete</span><span id="ship">—</span></div>
+    <div class="line tot"><span>Total</span><strong id="tot">R$ 0,00</strong></div>
+    <button class="btn full" id="checkout">Finalizar pedido no WhatsApp</button>
+    <button class="lnk" id="clear">Limpar sacola</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<script src="script7.js"></script>
+</body>
+</html>
